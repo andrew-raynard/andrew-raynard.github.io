@@ -26,8 +26,8 @@
   });
 
 
-  /* ---------- Interactive dot-grid background ----------
-     Dots near the pointer light up; a click or tap sends a ripple across the grid. */
+  /* ---------- Click ripple ----------
+     The page stays plain. A click or tap sends a ring of dots out across it. */
 
   (function () {
     var bg = document.querySelector(".bg-canvas");
@@ -61,7 +61,7 @@
 
       ripples = ripples.filter(function (r) { return (now - r.t) < 1600; });
 
-      var base = [];
+
       var lit = [];
       for (var j = 0; j < rows; j++) {
         for (var i = 0; i < cols; i++) {
@@ -84,23 +84,16 @@
           var h = heat[idx] + (target - heat[idx]) * 0.18;
           heat[idx] = h;
           if (h > 0.02) { any = true; lit.push(x, y, h); }
-          else base.push(x, y);
+
         }
       }
 
-      bctx.fillStyle = "#CBD2CD";
-      bctx.beginPath();
-      for (var b = 0; b < base.length; b += 2) {
-        bctx.moveTo(base[b] + 1.1, base[b + 1]);
-        bctx.arc(base[b], base[b + 1], 1.1, 0, Math.PI * 2);
-      }
-      bctx.fill();
 
       for (var l = 0; l < lit.length; l += 3) {
         var v = lit[l + 2];
-        bctx.fillStyle = "rgba(37,70,240," + (0.25 + v * 0.6).toFixed(3) + ")";
+        bctx.fillStyle = "rgba(37,70,240," + (v * 0.75).toFixed(3) + ")";
         bctx.beginPath();
-        bctx.arc(lit[l], lit[l + 1], 1.1 + v * 2.6, 0, Math.PI * 2);
+        bctx.arc(lit[l], lit[l + 1], 0.8 + v * 2.6, 0, Math.PI * 2);
         bctx.fill();
       }
 
@@ -121,12 +114,6 @@
 
     size();
     frame(performance.now());
-
-    window.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse") return;
-      px = e.clientX; py = e.clientY; lastMove = performance.now();
-      wake();
-    }, { passive: true });
 
     window.addEventListener("pointerdown", function (e) {
       if (e.target.closest && e.target.closest("a, button, input, summary, label")) return;
