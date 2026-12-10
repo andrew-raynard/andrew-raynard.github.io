@@ -25,6 +25,122 @@
     });
   });
 
+
+  /* ---------- Interactive dot-grid background ----------
+     Dots near the pointer light up; a click or tap sends a ripple across the grid. */
+
+  (function () {
+    var bg = document.querySelector(".bg-canvas");
+    if (!bg || !bg.getContext) return;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var bctx, W = 0, H = 0, cols = 0, rows = 0, GAP = 28;
+    var px = -9999, py = -9999, lastMove = 0;
+    var ripples = [];
+    var running = false;
+    var heat = [];
+
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth;
+      H = window.innerHeight;
+      bg.width = Math.round(W * dpr);
+      bg.height = Math.round(H * dpr);
+      bctx = bg.getContext("2d");
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      GAP = W < 600 ? 24 : 28;
+      cols = Math.ceil(W / GAP) + 1;
+      rows = Math.ceil(H / GAP) + 1;
+      heat = new Float32Array(cols * rows);
+    }
+
+    function frame(now) {
+      var R = 150;
+      var active = now - lastMove < 1200;
+      var any = false;
+      bctx.clearRect(0, 0, W, H);
+
+      ripples = ripples.filter(function (r) { return (now - r.t) < 1600; });
+
+      var base = [];
+      var lit = [];
+      for (var j = 0; j < rows; j++) {
+        for (var i = 0; i < cols; i++) {
+          var x = i * GAP + GAP / 2;
+          var y = j * GAP + GAP / 2;
+          var target = 0;
+          if (active) {
+            var dx = x - px, dy = y - py;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < R) target = 1 - d / R;
+          }
+          for (var k = 0; k < ripples.length; k++) {
+            var rp = ripples[k];
+            var age = (now - rp.t) / 1000;
+            var front = age * 620;
+            var dd = Math.abs(Math.sqrt((x - rp.x) * (x - rp.x) + (y - rp.y) * (y - rp.y)) - front);
+            if (dd < 40) target = Math.max(target, (1 - dd / 40) * Math.max(0, 1 - age / 1.6));
+          }
+          var idx = j * cols + i;
+          var h = heat[idx] + (target - heat[idx]) * 0.18;
+          heat[idx] = h;
+          if (h > 0.02) { any = true; lit.push(x, y, h); }
+          else base.push(x, y);
+        }
+      }
+
+      bctx.fillStyle = "#CBD2CD";
+      bctx.beginPath();
+      for (var b = 0; b < base.length; b += 2) {
+        bctx.moveTo(base[b] + 1.1, base[b + 1]);
+        bctx.arc(base[b], base[b + 1], 1.1, 0, Math.PI * 2);
+      }
+      bctx.fill();
+
+      for (var l = 0; l < lit.length; l += 3) {
+        var v = lit[l + 2];
+        bctx.fillStyle = "rgba(37,70,240," + (0.25 + v * 0.6).toFixed(3) + ")";
+        bctx.beginPath();
+        bctx.arc(lit[l], lit[l + 1], 1.1 + v * 2.6, 0, Math.PI * 2);
+        bctx.fill();
+      }
+
+      if (any || active || ripples.length) {
+        requestAnimationFrame(frame);
+      } else {
+        running = false;
+      }
+    }
+
+    function wake() {
+      if (still.matches) return;
+      if (!running) {
+        running = true;
+        requestAnimationFrame(frame);
+      }
+    }
+
+    size();
+    frame(performance.now());
+
+    window.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      px = e.clientX; py = e.clientY; lastMove = performance.now();
+      wake();
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", function (e) {
+      if (e.target.closest && e.target.closest("a, button, input, summary, label")) return;
+      ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      wake();
+    }, { passive: true });
+
+    var t;
+    window.addEventListener("resize", function () {
+      clearTimeout(t);
+      t = setTimeout(function () { size(); frame(performance.now()); }, 150);
+    });
+  })();
+
   /* ---------- Name made of dots ---------- */
 
   var root = document.documentElement;
@@ -196,6 +312,7 @@
   function setSigma(v, animate) {
     slider.value = v;
     sigmaOut.textContent = "σ = " + Math.round(v);
+    slider.style.setProperty("--fill", (v / +slider.max) * 100 + "%");
     if (animate && !reduceMotion.matches) {
       gsap.to(state, { sigma: v, duration: 0.9, ease: "power3.out", overwrite: true });
     } else {

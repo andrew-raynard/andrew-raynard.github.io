@@ -12,6 +12,7 @@
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+  <canvas class="bg-canvas" aria-hidden="true"></canvas>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar">
@@ -61,15 +62,28 @@
     </section>
 
     <section id="experience" class="block" aria-labelledby="experience-title">
-      <h2 id="experience-title" class="block-title">Experience</h2>
+      <div class="block-head">
+        <h2 id="experience-title" class="block-title">Experience</h2>
+        <p class="block-note">Open a role for the details</p>
+      </div>
       <ul class="entries">
         <li class="entry">
-          <img class="logo" src="assets/img/logos/kitesense.jpg" alt="" width="160" height="160">
-          <div class="entry-main">
-            <h3 class="entry-title">Product Intern</h3>
-            <p class="entry-org">KiteSense · Internship</p>
-          </div>
-          <p class="entry-when">Feb 2026 to Aug 2026<span>Singapore · Remote</span></p>
+          <details>
+            <summary>
+              <img class="logo" src="assets/img/logos/kitesense.jpg" alt="" width="160" height="160">
+              <div class="entry-main">
+                <h3 class="entry-title">Product Intern</h3>
+                <p class="entry-org">KiteSense · AI-powered learning platform</p>
+              </div>
+              <p class="entry-when">Feb 2026 to Aug 2026<span>Singapore · Remote</span></p>
+            </summary>
+            <ul class="entry-body">
+              <li>Evaluated 200+ AI-generated responses for accuracy, reasoning quality and curriculum alignment, improving a learning platform used by 1,000+ students.</li>
+              <li>Designed and ran 200+ structured test scenarios each week across chatbot workflows, onboarding, voice features and UI/UX, catching bugs and validating new releases.</li>
+              <li>Documented 30+ reproducible bugs and feature proposals that improved AI performance and the overall user experience.</li>
+              <li>Worked with product managers to prioritise fixes, validate feature builds and refine AI-powered learning workflows.</li>
+            </ul>
+          </details>
         </li>
       </ul>
     </section>
@@ -82,8 +96,9 @@
           <div class="entry-main">
             <h3 class="entry-title">B.Sc. (Hons) Data Science and Applied AI</h3>
             <p class="entry-org">National University of Singapore</p>
+            <p class="entry-note">Coursework: Discrete Structures, Introduction to Data Science, Calculus for Data Science</p>
           </div>
-          <p class="entry-when">Singapore</p>
+          <p class="entry-when">Aug 2026 to Jul 2030<span>Singapore</span></p>
         </li>
       </ul>
     </section>
@@ -202,9 +217,6 @@
     </section>
   </main>
 
-  <footer class="foot">
-    <p>Built from scratch by Andrew in Singapore, 2026.</p>
-  </footer>
 
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
