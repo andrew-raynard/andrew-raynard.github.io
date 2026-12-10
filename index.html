@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrew Raynard Liharja · AI/ML, quant and product</title>
+  <meta name="description" content="Andrew Raynard Liharja, Data Science and Applied AI student at NUS. Open to internships in AI/ML engineering, quantitative research and trading, and product management.">
+  <meta name="theme-color" content="#EEF1EC">
+  <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="bar-name" href="#top">Andrew</a>
+    <nav aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#organisations">Organisations</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero" aria-labelledby="hero-name">
+      <div class="name-band">
+        <canvas class="name-canvas" aria-hidden="true"></canvas>
+        <h1 id="hero-name" class="hero-name">Andrew</h1>
+      </div>
+
+      <div class="noise-control">
+        <label for="sigma">Add noise</label>
+        <input id="sigma" type="range" min="0" max="30" step="1" value="0">
+        <output id="sigma-out" for="sigma">σ = 0</output>
+        <button type="button" class="denoise">Denoise</button>
+      </div>
+
+      <div class="intro">
+        <div class="intro-text">
+          <p class="intro-lead">Hi, I'm Andrew Raynard Liharja. I study Data Science and Applied AI at the National University of Singapore, and I like problems where the answer is hiding somewhere in a pile of numbers.</p>
+          <p>I'm open to internships in <strong>AI/ML engineering</strong>, <strong>quantitative research and trading</strong>, and <strong>product management</strong>.</p>
+          <dl class="facts">
+            <div><dt>Part-time</dt><dd>from January 2027, during semester</dd></div>
+            <div><dt>Full-time</dt><dd>summer 2027, May to August</dd></div>
+            <div><dt>Location</dt><dd>Singapore or remote</dd></div>
+            <div><dt>Off the clock</dt><dd>basketball, swimming and chess</dd></div>
+          </dl>
+          <div class="intro-actions">
+            <a class="button" href="mailto:andrew.liharja@gmail.com">Email me</a>
+            <a class="text-link" href="https://www.linkedin.com/in/andrewraynard">LinkedIn</a>
+            <a class="text-link" href="https://github.com/andrew-raynard">GitHub</a>
+          </div>
+        </div>
+        <figure class="photo">
+          <img src="assets/img/andrew.jpg" width="800" height="967" alt="Andrew smiling on a train, wearing a navy T-shirt">
+        </figure>
+      </div>
+    </section>
+
+    <section id="experience" class="block" aria-labelledby="experience-title">
+      <h2 id="experience-title" class="block-title">Experience</h2>
+      <ul class="entries">
+        <li class="entry">
+          <img class="logo" src="assets/img/logos/kitesense.jpg" alt="" width="160" height="160">
+          <div class="entry-main">
+            <h3 class="entry-title">Product Intern</h3>
+            <p class="entry-org">KiteSense · Internship</p>
+          </div>
+          <p class="entry-when">Feb 2026 to Aug 2026<span>Singapore · Remote</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="education" class="block" aria-labelledby="education-title">
+      <h2 id="education-title" class="block-title">Education</h2>
+      <ul class="entries">
+        <li class="entry">
+          <img class="logo" src="assets/img/logos/nus.jpg" alt="" width="160" height="160">
+          <div class="entry-main">
+            <h3 class="entry-title">B.Sc. (Hons) Data Science and Applied AI</h3>
+            <p class="entry-org">National University of Singapore</p>
+          </div>
+          <p class="entry-when">Singapore</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects" class="block" aria-labelledby="projects-title">
+      <div class="block-head">
+        <h2 id="projects-title" class="block-title">Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="ai-ml" aria-pressed="false">AI/ML</button>
+          <button type="button" data-filter="pm" aria-pressed="false">PM</button>
+          <button type="button" data-filter="quant" aria-pressed="false">Quant</button>
+        </div>
+      </div>
+      <ul class="projects">
+        <li class="project" data-tags="quant ai-ml">
+          <p class="project-kind">Quant · AI/ML · in progress</p>
+          <h3 class="project-title">Stock price prediction</h3>
+          <p>An end-to-end pipeline that forecasts next-day equity moves: data pulled with yfinance, technical indicators like RSI and moving averages, and a scikit-learn regression model checked on out-of-sample data.</p>
+          <p class="project-tags">Python, pandas, scikit-learn, Matplotlib</p>
+          <p class="project-links"><a href="https://github.com/andrew-raynard">GitHub</a></p>
+        </li>
+        <li class="project" data-tags="quant">
+          <p class="project-kind">Quant · mathematical modelling</p>
+          <h3 class="project-title">IMMC 2025: Global Sports League</h3>
+          <p>For the International Mathematical Modelling Challenge, my team of four modelled a fair, competitive and sustainable global sports league using optimisation and quantitative analysis. We won a Distinction for our 46-page report.</p>
+          <p class="project-tags">Modelling, optimisation, data analysis, research writing</p>
+          <p class="project-links"><a href="IMMC-2025-Global-Sports-League.pdf">Read the report (PDF)</a></p>
+        </li>
+        <li class="project" data-tags="pm">
+          <p class="project-kind">Product management · case study</p>
+          <h3 class="project-title">GymFix</h3>
+          <p>An end-to-end PM case study on gym equipment fault reporting: research, personas and user journeys, RICE prioritisation, a PRD, and a working Lovable demo that passed 7 of 7 functional checks.</p>
+          <p class="project-tags">Problem discovery, RICE, PRD, Lovable</p>
+          <p class="project-links"><a href="https://github.com/andrew-raynard/gymfix-product-management">GitHub</a><a href="https://gymfix-demo.lovable.app/">Try the demo</a></p>
+        </li>
+        <li class="project" data-tags="other">
+          <p class="project-kind">Side project · game</p>
+          <h3 class="project-title">Purrfect Pile</h3>
+          <p>A mobile-first cat-merging game in vanilla JavaScript and HTML canvas. Drop and combine cats into bigger floofs, set off Zoomies combos, and chase a high score that's saved even offline.</p>
+          <p class="project-tags">JavaScript, HTML canvas, PWA</p>
+          <p class="project-links"><a href="https://github.com/andrew-raynard/purrfect-pile">GitHub</a><a href="https://andrew-raynard.github.io/purrfect-pile/">Play it</a></p>
+        </li>
+      </ul>
+      <p class="projects-empty" hidden>Nothing here yet. More soon.</p>
+    </section>
+
+    <section id="organisations" class="block" aria-labelledby="organisations-title">
+      <div class="block-head">
+        <h2 id="organisations-title" class="block-title">Organisations</h2>
+        <p class="block-note">Open a role for the details</p>
+      </div>
+      <ul class="entries">
+        <li class="entry">
+          <img class="logo" src="assets/img/logos/devgroup.jpg" alt="" width="160" height="160">
+          <div class="entry-main">
+            <h3 class="entry-title">Product Associate <span class="now">Now</span></h3>
+            <p class="entry-org">Developer Group @ NUS Computing</p>
+          </div>
+          <p class="entry-when">Aug 2026 to present<span>Singapore</span></p>
+        </li>
+        <li class="entry">
+          <img class="logo" src="assets/img/logos/acacia.jpg" alt="" width="160" height="160">
+          <div class="entry-main">
+            <h3 class="entry-title">College Students' Committee, External Relations <span class="now">Now</span></h3>
+            <p class="entry-org">Acacia College, National University of Singapore</p>
+          </div>
+          <p class="entry-when">Aug 2026 to present<span>Singapore</span></p>
+        </li>
+        <li class="entry">
+          <details>
+            <summary>
+              <img class="logo" src="assets/img/logos/estude.jpg" alt="" width="160" height="160">
+              <div class="entry-main">
+                <h3 class="entry-title">Co-Founder</h3>
+                <p class="entry-org">Project Estude</p>
+              </div>
+              <p class="entry-when">Jul 2024 to May 2025<span>Singapore</span></p>
+            </summary>
+            <ul class="entry-body">
+              <li>Co-founded a peer tutoring initiative, matching 50+ tutor and tutee pairs.</li>
+              <li>Gave 80+ hours of maths tutoring to support students' progress.</li>
+              <li>Led publicity and coordinated tutor allocation to keep the programme running smoothly.</li>
+            </ul>
+          </details>
+        </li>
+        <li class="entry">
+          <details>
+            <summary>
+              <img class="logo" src="assets/img/logos/cjnexus.jpg" alt="" width="160" height="160">
+              <div class="entry-main">
+                <h3 class="entry-title">Vice President</h3>
+                <p class="entry-org">CJ Nexus</p>
+              </div>
+              <p class="entry-when">May 2024 to May 2025<span>Singapore</span></p>
+            </summary>
+            <ul class="entry-body">
+              <li>Led BizComp 2025, an inter-school competition with 30+ participants from 6 schools across Singapore.</li>
+              <li>Planned and ran LSLP 2024, leading volunteers who taught digital literacy to senior citizens.</li>
+              <li>Co-led a Valentine's Day fundraiser, designing and selling handmade bracelets that raised over S$400 for charity.</li>
+              <li>Organised financial literacy assemblies and industry learning journeys that reached 600+ students.</li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="block contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact-title">Say hello</h2>
+      <p class="contact-lead">Hiring, building something, or up for a game of chess? Drop me a line.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:andrew.liharja@gmail.com">andrew.liharja@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/andrewraynard">LinkedIn</a></li>
+        <li><a href="https://github.com/andrew-raynard">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built from scratch by Andrew in Singapore, 2026.</p>
+  </footer>
+
+  <script src="assets/js/vendor/gsap.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
