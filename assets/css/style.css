@@ -364,6 +364,16 @@ main {
   border-radius: 20px;
 }
 .project[hidden] { display: none; }
+.project-shot {
+  display: block;
+  overflow: hidden;
+  margin: -1.4rem -1.5rem 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 19px 19px 0 0;
+}
+.project-shot img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; transition: transform 240ms ease-out; }
+.project-shot:hover img { transform: scale(1.02); }
+.project-shot:focus-visible { outline-offset: -3px; border-radius: 19px 19px 0 0; }
 .project-kind { font-size: var(--step--1); color: var(--signal); font-weight: 700; }
 .project-title {
   font-family: var(--display);
